@@ -78,6 +78,15 @@ while True:
     # FPS and blinks/min
     elapsed_time = time.time() - start_time
     blinks_per_minute = TOTAL_BLINKS / elapsed_time * 60
+    
+    if 0 < blinks_per_minute < 15:
+        text = "BLINK!!!"
+        (text_width, text_height), _ = cv.getTextSize(text, FONTS, 1.5, 3)
+        text_x = int((frame.shape[1] - text_width) / 2)
+        text_y = int((frame.shape[0] + text_height) / 2)
+        cv.putText(frame, text, (text_x, text_y), FONTS, 1.5, (0, 0, 255), 3, cv.LINE_AA)
+
+
 
     cv.putText(frame, f'Total Blinks: {TOTAL_BLINKS}', (30, 110), FONTS, 0.7, (0, 255, 255), 2)
     cv.putText(frame, f'Blinks/Min: {int(blinks_per_minute)}', (30, 140), FONTS, 0.7, (0, 200, 255), 2)
